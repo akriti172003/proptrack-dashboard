@@ -1,69 +1,72 @@
-import { GoogleGenAI, Type } from "@google/genai";
 import { Property, Booking } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+/* ---------------- MOCK AI INSIGHTS ---------------- */
 
-export async function generatePropertyInsights(properties: Property[], bookings: Booking[]) {
-  try {
-    const prompt = `
-      As a property management AI assistant for an Indian real estate company, analyze the following data and provide 3 actionable insights.
-      
-      Properties: ${JSON.stringify(properties.map(p => ({ name: p.name, location: p.location, price: p.price, occupancy: p.occupancyRate })))}
-      Recent Bookings: ${JSON.stringify(bookings.map(b => ({ property: b.propertyName, amount: b.amount, status: b.status })))}
-      
-      Return the response as a JSON array of objects with these fields:
-      - title: A short, catchy title
-      - description: A detailed explanation of the insight
-      - type: "positive", "negative", or "neutral"
-      - action: (optional) A short action label like "Apply Discount" or "Increase Price"
-    `;
+export async function generatePropertyInsights(
+  properties: Property[],
+  bookings: Booking[]
+) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const insights = [
+        {
+          title: "High Demand Opportunity",
+          description:
+            "Your Goa properties are experiencing high demand. Increasing prices slightly can boost revenue.",
+          type: "positive",
+          action: "Increase Price",
+        },
+        {
+          title: "Low Occupancy Alert",
+          description:
+            "Some properties have low occupancy. Consider offering discounts or promotions.",
+          type: "negative",
+          action: "Apply Discount",
+        },
+        {
+          title: "Stable Performance",
+          description:
+            "Your portfolio is performing steadily. Focus on marketing to improve bookings further.",
+          type: "neutral",
+        },
+      ];
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
-      contents: prompt,
-      config: {
-        responseMimeType: "application/json",
-        responseSchema: {
-          type: Type.ARRAY,
-          items: {
-            type: Type.OBJECT,
-            properties: {
-              title: { type: Type.STRING },
-              description: { type: Type.STRING },
-              type: { type: Type.STRING, enum: ["positive", "negative", "neutral"] },
-              action: { type: Type.STRING }
-            },
-            required: ["title", "description", "type"]
-          }
-        }
-      }
-    });
-
-    return JSON.parse(response.text || "[]");
-  } catch (error) {
-    console.error("AI Insight Generation Error:", error);
-    return null;
-  }
+      resolve(insights);
+    }, 1000); // simulate AI delay
+  });
 }
 
-export async function askAIAboutPortfolio(query: string, properties: Property[]) {
-  try {
-    const prompt = `
-      User Query: ${query}
-      
-      Portfolio Data: ${JSON.stringify(properties.map(p => ({ name: p.name, location: p.location, price: p.price, occupancy: p.occupancyRate })))}
-      
-      Provide a professional, helpful response as a property management expert. Keep it concise.
-    `;
+/* ---------------- MOCK AI CHAT ---------------- */
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3-flash-preview",
-      contents: prompt,
-    });
+export async function askAIAboutPortfolio(
+  query: string,
+  properties: Property[]
+) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const q = query.toLowerCase();
 
-    return response.text;
-  } catch (error) {
-    console.error("AI Chat Error:", error);
-    return "I'm sorry, I'm having trouble connecting to my AI brain right now.";
-  }
+      if (q.includes("revenue")) {
+        resolve(
+          "To increase revenue, implement dynamic pricing. Increase rates during weekends and peak seasons, and offer discounts during low demand."
+        );
+      } else if (q.includes("occupancy")) {
+        resolve(
+          "To improve occupancy, consider promotional discounts, better listing visibility, and partnerships with travel platforms."
+        );
+      } else if (q.includes("best property")) {
+        resolve(
+          "Your Goa Beach Villa appears to be your best-performing property based on occupancy and revenue trends."
+        );
+      } else if (q.includes("low occupancy")) {
+        resolve(
+          "Low occupancy detected. You should run limited-time discounts and improve marketing strategies."
+        );
+      } else {
+        resolve(
+          "Based on your portfolio, optimizing pricing strategies and improving occupancy rates can significantly enhance performance."
+        );
+      }
+    }, 1000); // simulate AI delay
+  });
 }

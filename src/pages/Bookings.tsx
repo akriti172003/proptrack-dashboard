@@ -62,38 +62,49 @@ const Bookings: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Booking Management</h1>
-          <p className="text-gray-500 dark:text-gray-400">Review and manage guest reservations across all properties.</p>
+    <div className="space-y-10 pb-12">
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-4"
+          >
+            <Calendar size={12} />
+            <span>Reservation Management</span>
+          </motion.div>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-4">Bookings & Stays</h1>
+          <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed">
+            Review and manage guest reservations across all properties. 
+            Monitor check-ins, approve requests, and ensure a seamless guest experience.
+          </p>
         </div>
         <button 
           onClick={() => setShowNewBookingModal(true)}
-          className="flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-indigo-500/20"
+          className="flex items-center justify-center gap-2 px-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold transition-all shadow-xl shadow-indigo-500/20 group"
         >
-          <Plus size={20} />
-          <span>New Booking</span>
+          <Plus size={20} className="group-hover:rotate-90 transition-transform" />
+          <span>Create New Booking</span>
         </button>
       </header>
 
-      {/* Filters */}
-      <div className="flex flex-col md:flex-row gap-4">
+      {/* Filters & Search */}
+      <div className="flex flex-col md:flex-row gap-4 bg-white dark:bg-gray-900 p-4 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
           <input 
             type="text" 
-            placeholder="Search by guest or property..." 
+            placeholder="Search by guest name, property, or booking ID..." 
             value={globalSearchTerm}
             onChange={(e) => setGlobalSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:ring-2 focus:ring-indigo-500 transition-all outline-none shadow-sm"
+            className="w-full pl-12 pr-4 py-3.5 bg-gray-50 dark:bg-gray-800/50 border-none rounded-2xl focus:ring-2 focus:ring-indigo-500 transition-all outline-none text-sm"
           />
         </div>
         <div className="flex gap-2">
           <select 
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none shadow-sm text-sm"
+            className="px-6 py-3.5 bg-gray-50 dark:bg-gray-800/50 border-none rounded-2xl focus:ring-2 focus:ring-indigo-500 outline-none text-sm font-medium min-w-[160px]"
           >
             <option value="all">All Status</option>
             <option value="pending">Pending</option>
@@ -101,8 +112,8 @@ const Bookings: React.FC = () => {
             <option value="completed">Completed</option>
             <option value="rejected">Rejected</option>
           </select>
-          <button className="p-2.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
-            <Filter size={20} className="text-gray-500" />
+          <button className="p-3.5 bg-gray-50 dark:bg-gray-800/50 border-none rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-gray-500">
+            <Filter size={20} />
           </button>
         </div>
       </div>

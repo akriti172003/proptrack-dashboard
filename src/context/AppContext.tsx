@@ -12,6 +12,10 @@ interface AppContextType {
   impactMetrics: ImpactMetric[];
   userRole: UserRole;
   darkMode: boolean;
+  sidebarOpen: boolean;
+  setSidebarOpen: (val: boolean) => void;
+  aiAssistantOpen: boolean;
+  setAiAssistantOpen: (val: boolean) => void;
   globalSearchTerm: string;
   setGlobalSearchTerm: (term: string) => void;
   selectedItem: any | null;
@@ -39,6 +43,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [impactMetrics, setImpactMetrics] = useState<ImpactMetric[]>(MOCK_IMPACT_METRICS);
   const [userRole, setUserRole] = useState<UserRole>('admin');
   const [darkMode, setDarkMode] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [aiAssistantOpen, setAiAssistantOpen] = useState(false);
   const [globalSearchTerm, setGlobalSearchTerm] = useState('');
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
   const [isGeneratingAI, setIsGeneratingAI] = useState(false);
@@ -142,6 +148,10 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       impactMetrics,
       userRole,
       darkMode,
+      sidebarOpen,
+      setSidebarOpen,
+      aiAssistantOpen,
+      setAiAssistantOpen,
       globalSearchTerm,
       setGlobalSearchTerm,
       selectedItem,
@@ -154,6 +164,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       approveBooking,
       rejectBooking,
       markNotificationRead,
+      applyRecommendation,
       refreshAIInsights,
       isGeneratingAI
     }}>

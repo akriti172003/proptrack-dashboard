@@ -11,7 +11,9 @@ import {
 } from 'recharts';
 import { 
   TrendingUp, 
-  Sparkles as SparklesIcon
+  Sparkles as SparklesIcon,
+  ArrowUpRight,
+  ArrowDownRight
 } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import { REVENUE_DATA } from '../utils/mockData';
@@ -21,17 +23,28 @@ const Analytics: React.FC = () => {
   const { recommendations, applyRecommendation } = useAppContext();
 
   const revenueStats = [
-    { label: 'Avg. Revenue/Property', value: formatCurrency(83000), change: '+5.2%', trend: 'up' },
-    { label: 'Direct Booking Ratio', value: '42%', change: '+12.0%', trend: 'up' },
-    { label: 'RevPAR', value: formatCurrency(4200), change: '-2.1%', trend: 'down' },
-    { label: 'Cancellation Rate', value: '3.4%', change: '-0.8%', trend: 'up' }, // Lower is better
+    { label: 'Avg. Revenue/Property', value: '₹83,000', change: '+5.2%', trend: 'up', description: 'Average monthly earnings per unit.' },
+    { label: 'Direct Booking Ratio', value: '42%', change: '+12.0%', trend: 'up', description: 'Bookings made via your own website.' },
+    { label: 'RevPAR', value: '₹4,200', change: '-2.1%', trend: 'down', description: 'Revenue per available room.' },
+    { label: 'Cancellation Rate', value: '3.4%', change: '-0.8%', trend: 'up', description: 'Rate of cancelled reservations.' },
   ];
 
   return (
-    <div className="space-y-8 pb-12">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900 dark:text-gray-100">Revenue Optimization</h1>
-        <p className="text-gray-500 dark:text-gray-400">Analyze performance trends and optimize your pricing strategy for maximum yield.</p>
+    <div className="space-y-10 pb-12">
+      <header className="max-w-3xl">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="inline-flex items-center gap-2 bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-4"
+        >
+          <TrendingUp size={12} />
+          <span>Yield Management</span>
+        </motion.div>
+        <h1 className="text-4xl font-bold tracking-tight text-gray-900 dark:text-gray-100 mb-4">Revenue Optimization</h1>
+        <p className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed">
+          Analyze performance trends and optimize your pricing strategy for maximum yield. 
+          Our AI engine identifies high-demand periods to help you adjust rates proactively.
+        </p>
       </header>
 
       {/* Optimization Cards */}
@@ -40,20 +53,23 @@ const Analytics: React.FC = () => {
           <motion.div
             key={stat.label}
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ delay: i * 0.1 }}
-            className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm"
+            className="bg-white dark:bg-gray-900 p-8 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-xl hover:shadow-indigo-500/5 transition-all group"
           >
-            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">{stat.label}</p>
-            <div className="flex items-baseline gap-2">
-              <h3 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{stat.value}</h3>
+            <p className="text-xs text-gray-400 uppercase font-bold tracking-widest mb-4">{stat.label}</p>
+            <div className="flex items-baseline justify-between mb-4">
+              <h3 className="text-3xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">{stat.value}</h3>
               <span className={cn(
-                "text-xs font-bold px-2 py-0.5 rounded-full",
+                "text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1",
                 stat.trend === 'up' ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-red-600"
               )}>
+                {stat.trend === 'up' ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
                 {stat.change}
               </span>
             </div>
+            <p className="text-xs text-gray-500 leading-relaxed">{stat.description}</p>
           </motion.div>
         ))}
       </div>
